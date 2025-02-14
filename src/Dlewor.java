@@ -40,7 +40,6 @@ public class Dlewor {
         ArrayList<String> testDictionary;
         testDictionary = sortDictionary(args[0]);
         Collections.sort(testDictionary);
-        System.out.println(testDictionary);
 
         //Establishing alphabet for printing
         int[] alphabetList = createAlphabet();
