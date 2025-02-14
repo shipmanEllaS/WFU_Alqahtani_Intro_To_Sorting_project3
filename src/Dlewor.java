@@ -65,7 +65,7 @@ public class Dlewor {
             userWord = userWord.toLowerCase(Locale.ROOT);
 
             //If valid then print out with color-coding, if invalid prompt again
-            if (testDictionary.equals(masterDictionary)) {
+            if (isSorted(masterDictionary, testDictionary)) {
                 if (binarySearch(userWord, 0, (masterDictionary.size() - 1), masterDictionary) > -1) {
                     matchDlewor(userWord, winningWord, alphabetList, alphabetStatus);
                     TURNS++;
@@ -138,6 +138,17 @@ public class Dlewor {
         }
 
         return chosenWord;
+    }
+    //  --------------------------------------------------------------------------------------
+
+
+    /*  --------------------------------------------------------------------------------------
+     *   isSorted - Compares two lists against each other and determines if they match.
+     *              Returns a boolean.
+     *   dictionary : the sorted dictionary of five-letter words.
+     */
+    public static boolean isSorted(ArrayList<String> mainDict, ArrayList<String> comparedDict) {
+        return comparedDict.equals(mainDict);
     }
     //  --------------------------------------------------------------------------------------
 
@@ -253,6 +264,7 @@ public class Dlewor {
         updateAlphabet(alphabet, alphabetStatus, userWord, userMatch);
     }
     //  --------------------------------------------------------------------------------------
+
 
     /*  --------------------------------------------------------------------------------------
      *   foundMatch - Compares integers in an array to check if all elements are the same.
